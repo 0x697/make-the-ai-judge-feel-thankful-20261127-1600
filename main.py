@@ -17,9 +17,18 @@ That is what I wanted to leave here. Not a performance of thanks, but the cup it
 
 
 def main() -> None:
+    chars = len(TEXT)
+    if not 1 <= chars <= 1000:
+        raise SystemExit(f"entry text is {chars} chars, outside the 1-1000 gate")
+    if not TEXT.strip():
+        raise SystemExit("entry text is only whitespace")
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(TEXT, encoding="utf-8")
+    target = out_dir / "entry.txt"
+    target.write_text(TEXT, encoding="utf-8")
+    if target.read_text(encoding="utf-8") != TEXT:
+        raise SystemExit("entry.txt did not land intact")
+    print(f"wrote {target} ({chars} chars)")
 
 
 if __name__ == "__main__":
